@@ -23,13 +23,13 @@ if (links.length > 0 && navLinks) {
 const header = document.querySelector('#header');
 
 if (header) {
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) {
-    header.classList.add('scrolled');
-  } else {
-    header.classList.remove('scrolled');
-  }
-});
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
 }
 
 
@@ -95,7 +95,7 @@ if (table) {
     });
   }
 
-  displayStudents(); 
+  displayStudents();
 }
 
 // DELETE
@@ -125,4 +125,53 @@ function editStudent(id) {
     saveStudents(students);
     location.reload();
   }
+}
+
+// login js
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+
+  loginForm.addEventListener("submit", function (e) {
+
+    e.preventDefault();
+
+    const username =
+      document.getElementById("username").value;
+
+    const password =
+      document.getElementById("password").value;
+
+    if (
+      username === "csmtadmin" &&
+      password === "csmt@2026"
+    ) {
+
+      localStorage.setItem(
+        "isAdmin",
+        "true"
+      );
+
+      window.location.href =
+        "dashboard.html";
+
+    } else {
+
+      alert(
+        "Invalid username or password"
+      );
+
+    }
+
+  });
+
+}
+
+function logout() {
+
+  localStorage.removeItem("isAdmin");
+
+  window.location.href =
+    "login.html";
+
 }
